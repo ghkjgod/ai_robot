@@ -24,3 +24,8 @@ ghkjgod
 ## 贡献
 
 欢迎提交 Pull Request 和 Issue。
+移除VisbotClient/app/src/main/res/raw/resource.zip 文件（121.40 MB），因为它超过了GitHub的100MB文件大小限制
+可以从以下网盘下载
+我用夸克网盘给你分享了「resource.zip」，点击链接或复制整段内容，打开「夸克APP」即可获取。
+/~9dd039VQ7c~:/
+链接：https://pan.quark.cn/s/e7f4d90acf75
