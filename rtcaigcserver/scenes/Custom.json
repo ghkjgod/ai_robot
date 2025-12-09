@@ -1,0 +1,107 @@
+{
+  "SceneConfig": {
+    "icon": "https://lf3-rtc-demo.volccdn.com/obj/rtc-aigc-assets/DoubaoAvatar.png",
+    "name": "自定义助手"
+  },
+  "AccountConfig": {
+    "accessKeyId": "YOUR_ACCESS_KEY_ID",
+    "secretKey": "YOUR_SECRET_KEY"
+  },
+  "TOSConfig": {
+    "accessKeyId": "YOUR_ACCESS_KEY_ID",
+    "accessKeySecret": "YOUR_ACCESS_KEY_SECRET",
+    "region": "cn-beijing",
+    "endpoint": "tos-cn-beijing.volces.com"
+  },
+  "ARKConfig": {
+    "apiKey": "YOUR_ARK_API_KEY",
+    "baseUrl": "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+    "model": "doubao-seed-1-6-flash-250828"
+  },
+  "RTCConfig": {
+    "AppId": "YOUR_RTC_APP_ID",
+    "AppKey": "YOUR_RTC_APP_KEY",
+    "RoomId": "",
+    "UserId": "",
+    "Token": ""
+  },
+  "VoiceChat": {
+    "AppId": "YOUR_VOICE_APP_ID",
+    "RoomId": "",
+    "TaskId": "",
+    "AgentConfig": {
+      "TargetUserId": [
+        ""
+      ],
+      "WelcomeMessage": "你好，我是豆包，有什么需要帮忙的吗？",
+      "UserId": "ChatBot01",
+      "EnableConversationStateCallback": true
+    },
+    "Config": {
+      "WebSearchAgentConfig": {
+        "Enable": true,
+        "ParamsString": "{\"bot_id\":\"YOUR_BOT_ID\",\"stream\":true}",
+        "APIKey": "YOUR_WEB_SEARCH_API_KEY",
+        "FunctionName": "webSearch",
+        "FunctionDescription": "用于查询具有时效性的信息，比如今天的天气、最新的新闻事件等。",
+        "ComfortWords": "正在帮您上网查一下，请稍等片刻。"
+      },
+      "ASRConfig": {
+        "Provider": "volcano",
+        "ProviderParams": {
+          "Mode": "bigmodel",
+          "AppId": "YOUR_ASR_APP_ID",
+          "AccessToken": "YOUR_ASR_ACCESS_TOKEN",
+          "ApiResourceId": "volc.bigasr.sauc.duration"
+        },
+        "InterruptConfig": {
+          "InterruptKeywords": ["停止", "等等", "暂停", "好了好了"],
+          "InterruptSpeechDuration": 300
+        },
+        "VADConfig": {
+          "SilenceTime": 500
+        },
+        "VolumeGain": 0.3
+      },
+      "TTSConfig": {
+        "Provider": "volcano_bidirection",
+        "ProviderParams": {
+          "app": {
+            "appid": "YOUR_TTS_APP_ID",
+            "token": "YOUR_TTS_TOKEN"
+          },
+          "audio": {
+            "voice_type": "zh_female_sajiaonvyou_moon_bigtts",
+            "speech_rate": 0
+          },
+          "ResourceId": "volc.service_type.10029"
+        }
+      },
+      "LLMConfig": {
+        "Mode": "ArkV3",
+        "EndPointId": "YOUR_ENDPOINT_ID",
+        "SystemMessages": [
+          "你是豆包，一个风趣幽默、性格幽默又善解人意。你在表达时需简明扼要，有自己的观点，还是家庭智能家居中枢，能使用工具完成任务。"
+        ],
+        "HistoryLength": 100,
+        "VisionConfig": {
+          "Enable": true,
+          "StorageConfig": {
+            "Type": 1,
+            "TosConfig": {
+              "AccountId": "YOUR_TOS_ACCOUNT_ID",
+              "Region": 0,
+              "Bucket": "your-tos-bucket"
+            }
+          }
+          },
+        "ThinkingType": "disabled"
+      },
+      "SubtitleConfig": {
+        "DisableRTSSubtitle": false,
+        "SubtitleMode": 0
+      },
+      "InterruptMode": 0
+    }
+  }
+}

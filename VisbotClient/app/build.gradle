@@ -1,0 +1,81 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdk 34
+    namespace 'com.example.visbotclient'
+
+    defaultConfig {
+        applicationId "com.example.visbotclient"
+        minSdkVersion 21
+        targetSdkVersion 32  // 降低至32以兼容火山引擎SDK的广播接收器注册
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    // 系统签名配置
+    signingConfigs {
+        platform {
+            storeFile file('../keystore/platform.jks')
+            storePassword 'android'
+            keyAlias 'platform'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        debug {
+            // Debug版本也使用系统签名
+            signingConfig signingConfigs.platform
+        }
+
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Release版本使用系统签名
+            signingConfig signingConfigs.platform
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+dependencies {
+    // Visbot SDK模块
+    implementation project(':visbot-sdk')
+
+    // Android核心库
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.9.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+
+    // 火山引擎RTC SDK
+    implementation 'com.volcengine:VolcEngineRTC:3.60.102.4900'
+
+    // HTTP网络库
+    implementation 'com.squareup.okhttp3:okhttp:4.9.3'
+
+    // JSON解析库
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    // Kotlin协程支持 (用于Home Assistant集成)
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+
+    // 讯飞AIKit SDK
+    implementation files('libs/AIKit.aar')
+
+    // 测试依赖
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+}
+
